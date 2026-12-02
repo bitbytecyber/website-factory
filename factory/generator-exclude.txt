@@ -1,0 +1,16 @@
+# Paths NOT copied into projects created by scripts/new-project.sh.
+# One glob per line, relative to the factory root. Ignored files (node_modules,
+# .next, .env*, qa/screenshots, installed third-party skills …) are never copied
+# because the generator only copies files git would track.
+
+# Factory-only tooling
+scripts/new-project.sh
+factory/generator-exclude.txt
+factory/PROJECT_README.md
+
+# Demo project deliverables (each project writes its own in project-docs/)
+project-docs/*
+
+# Factory research & history docs stay with the factory
+docs/RESEARCH.md
+CHANGELOG.md

@@ -1,0 +1,36 @@
+# Keep the build context small and secret-free.
+.git
+.github
+node_modules
+.next
+out
+coverage
+test-results
+playwright-report
+qa
+*.log
+
+# secrets / local config
+.env*
+!.env.example
+deploy/.env.production
+
+# agent & factory tooling (not needed to build or run the site)
+.agents
+.claude
+.codex
+agents
+workflows
+templates
+docs
+project-docs
+factory
+tests
+scripts/*.sh
+skills-lock.json
+playwright.config.ts
+Dockerfile
+deploy
+README.md
+AGENTS.md
+CLAUDE.md

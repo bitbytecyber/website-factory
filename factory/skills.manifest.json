@@ -1,0 +1,248 @@
+{
+  "$comment": "Website Factory skill manifest. Third-party skills are installed by scripts/setup.sh with the official `skills` CLI (vercel-labs/skills) and pinned by commit + content hash in /skills-lock.json. Factory skills are committed under .agents/skills/. Canonical location: .agents/skills/ (read natively by Codex and other Agent Skills tools); .claude/skills/<name> is a link/copy created for Claude Code. Verified 2026-12-02 (design and asset skills added 2026-12-03) — see docs/RESEARCH.md.",
+  "installer": {
+    "package": "skills",
+    "version": "1.10.0",
+    "license": "MIT",
+    "repository": "https://github.com/vercel-labs/skills",
+    "lockfile": "skills-lock.json",
+    "agents": [
+      "claude-code",
+      "codex"
+    ]
+  },
+  "thirdParty": [
+    {
+      "name": "design-taste-frontend",
+      "tier": "essential",
+      "source": "Leonxlnx/taste-skill",
+      "repository": "https://github.com/Leonxlnx/taste-skill",
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "license": "MIT",
+      "purpose": "Anti-generic design heuristics and critique (Taste Skill).",
+      "notes": "Large (~38 MB). Declares a skill-scoped Claude Code Stop hook (scripts/gate.mjs) that runs while the skill is active. Its 'real photographs' guidance is subordinate to docs/DESIGN-STANDARDS.md."
+    },
+    {
+      "name": "impeccable",
+      "tier": "essential",
+      "source": "pbakaus/impeccable",
+      "repository": "https://github.com/pbakaus/impeccable",
+      "commit": "4832897cc8393c2000e5f0c6d92b85bb1cd7940a",
+      "license": "Apache-2.0",
+      "purpose": "Design critique, audit, polish and focused design passes (/impeccable <command>).",
+      "notes": "Skill-only install via the skills CLI. The full install (`npx impeccable install`) adds a design hook and subagents — optional. Downloads an engine binary to ~/.impeccable/bin on first run; telemetry is on by default upstream."
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "tier": "essential",
+      "source": "vercel-labs/agent-skills",
+      "repository": "https://github.com/vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "license": "MIT",
+      "purpose": "React/Next.js performance rules from Vercel Engineering.",
+      "notes": "Folder skills/react-best-practices. Repo has no root LICENSE file; MIT is declared in README and SKILL.md."
+    },
+    {
+      "name": "web-design-guidelines",
+      "tier": "essential",
+      "source": "vercel-labs/agent-skills",
+      "repository": "https://github.com/vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "license": "MIT",
+      "purpose": "Web Interface Guidelines review checklist."
+    },
+    {
+      "name": "shadcn",
+      "tier": "essential",
+      "source": "shadcn-ui/ui",
+      "repository": "https://github.com/shadcn-ui/ui",
+      "commit": "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+      "license": "MIT",
+      "purpose": "Official shadcn/ui agent skill (component add/search/compose via the shadcn CLI)."
+    },
+    {
+      "name": "agent-browser",
+      "tier": "essential",
+      "source": "vercel-labs/agent-browser",
+      "repository": "https://github.com/vercel-labs/agent-browser",
+      "commit": "1db5fe0ee5fb66edeed895fff9f562276d8329ee",
+      "license": "Apache-2.0",
+      "purpose": "Browser automation CLI for interactive visual QA.",
+      "notes": "The skill is a stub that loads version-matched instructions from the CLI (`agent-browser skills get core`). The CLI itself is optional: `npm i -g agent-browser && agent-browser install` (downloads Chrome for Testing)."
+    },
+    {
+      "name": "frontend-design",
+      "tier": "optional",
+      "source": "anthropics/skills",
+      "repository": "https://github.com/anthropics/skills",
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "license": "Apache-2.0",
+      "purpose": "Anthropic's aesthetic-direction guidance.",
+      "notes": "Overlaps with impeccable (which builds on it). Installed by default because it is tiny and complements creative direction."
+    },
+    {
+      "name": "gsap-core",
+      "tier": "optional",
+      "source": "greensock/gsap-skills",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "license": "MIT",
+      "purpose": "Official GSAP core API skill."
+    },
+    {
+      "name": "gsap-react",
+      "tier": "optional",
+      "source": "greensock/gsap-skills",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "license": "MIT",
+      "purpose": "useGSAP, cleanup and React integration."
+    },
+    {
+      "name": "gsap-timeline",
+      "tier": "optional",
+      "source": "greensock/gsap-skills",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "license": "MIT",
+      "purpose": "Timelines and sequencing."
+    },
+    {
+      "name": "gsap-scrolltrigger",
+      "tier": "optional",
+      "source": "greensock/gsap-skills",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "license": "MIT",
+      "purpose": "Scroll-linked animation."
+    },
+    {
+      "name": "gsap-performance",
+      "tier": "optional",
+      "source": "greensock/gsap-skills",
+      "repository": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "license": "MIT",
+      "purpose": "Animation performance rules."
+    },
+    {
+      "name": "higgsfield-generate",
+      "tier": "optional",
+      "source": "higgsfield-ai/skills",
+      "repository": "https://github.com/higgsfield-ai/skills",
+      "commit": "27000402070db19d958789d05b3b52b6f4718d7c",
+      "license": "MIT",
+      "purpose": "Art-directed images, short video loops, 3D (GLB) and audio for heroes, sections and OG images.",
+      "notes": "Needs the Higgsfield CLI and a paid Higgsfield account (`higgsfield auth login`). The skill offers to install the CLI with `curl … | sh` — let the user do that. Alternative without the CLI: the Higgsfield connector in Claude (claude.ai → Connectors). Asset rules: docs/ASSETS-AND-IMAGERY.md."
+    },
+    {
+      "name": "higgsfield-product-photoshoot",
+      "tier": "optional",
+      "source": "higgsfield-ai/skills",
+      "repository": "https://github.com/higgsfield-ai/skills",
+      "commit": "27000402070db19d958789d05b3b52b6f4718d7c",
+      "license": "MIT",
+      "purpose": "Product photography from a real product image: studio, lifestyle, hero banner modes.",
+      "notes": "Needs the Higgsfield CLI and a paid Higgsfield account (`higgsfield auth login`). The skill offers to install the CLI with `curl … | sh` — let the user do that. Alternative without the CLI: the Higgsfield connector in Claude (claude.ai → Connectors). Asset rules: docs/ASSETS-AND-IMAGERY.md."
+    },
+    {
+      "name": "higgsfield-brandkit",
+      "tier": "optional",
+      "source": "higgsfield-ai/skills",
+      "repository": "https://github.com/higgsfield-ai/skills",
+      "commit": "27000402070db19d958789d05b3b52b6f4718d7c",
+      "license": "MIT",
+      "purpose": "Logo marks, palettes, typography and brand boards when the client has no identity yet (needs Python 3; optional ImageMagick, rsvg-convert, LibreOffice for brandbooks).",
+      "notes": "Needs the Higgsfield CLI and a paid Higgsfield account (`higgsfield auth login`). The skill offers to install the CLI with `curl … | sh` — let the user do that. Alternative without the CLI: the Higgsfield connector in Claude (claude.ai → Connectors). Asset rules: docs/ASSETS-AND-IMAGERY.md."
+    },
+    {
+      "name": "industrial-brutalist-ui",
+      "tier": "optional",
+      "source": "Leonxlnx/taste-skill-classics",
+      "repository": "https://github.com/Leonxlnx/taste-skill-classics",
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "license": "MIT",
+      "purpose": "Style profile (opt-in by name): Swiss type, rigid grids, extreme scale contrast.",
+      "notes": "Use only when the chosen direction calls for it. A profile is a starting vocabulary, not the design."
+    },
+    {
+      "name": "minimalist-ui",
+      "tier": "optional",
+      "source": "Leonxlnx/taste-skill-classics",
+      "repository": "https://github.com/Leonxlnx/taste-skill-classics",
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "license": "MIT",
+      "purpose": "Style profile (opt-in by name): editorial monochrome, typographic contrast, flat grids.",
+      "notes": "Its warm-monochrome palette default collides with the cream-background ban — choose a palette from the brief instead."
+    },
+    {
+      "name": "high-end-visual-design",
+      "tier": "optional",
+      "source": "Leonxlnx/taste-skill-classics",
+      "repository": "https://github.com/Leonxlnx/taste-skill-classics",
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "license": "MIT",
+      "purpose": "Style profile (opt-in by name): calm, polished, soft contrast, spring motion."
+    },
+    {
+      "name": "imagegen-frontend-web",
+      "tier": "optional",
+      "source": "Leonxlnx/imagegen-skills",
+      "repository": "https://github.com/Leonxlnx/imagegen-skills",
+      "commit": "beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e",
+      "license": "MIT",
+      "purpose": "Generates one design-comp image per page section before code exists, so directions can be compared visually.",
+      "notes": "Needs an image-generation tool in the agent (Codex built-in image generation, Higgsfield, or the Figma/Claude design tools). Comps are references for approval, never shipped as page images."
+    }
+  ],
+  "notInstalledByDefault": [
+    {
+      "name": "ui-ux-pro-max",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "5b829a25718a9156c809403bc09d259ca87e89b7",
+      "license": "MIT (ui-styling sub-skill: Apache-2.0)",
+      "install": "bash scripts/setup.sh --with-ui-ux-pro-max",
+      "reason": "Requires Python 3 for its search scripts; overlaps heavily with impeccable + taste; sibling skills need a GEMINI_API_KEY. Useful as a style/palette database when wanted."
+    },
+    {
+      "name": "higgsfield-websites",
+      "source": "higgsfield-ai/skills",
+      "commit": "27000402070db19d958789d05b3b52b6f4718d7c",
+      "license": "MIT",
+      "install": "npx skills add higgsfield-ai/skills --skill higgsfield-websites",
+      "reason": "Builds and deploys on Higgsfield's own React/TanStack/Cloudflare stack — conflicts with this repo's Next.js runtime and self-hosting."
+    },
+    {
+      "name": "stitch-skills (design-md, taste-design, extract-design-md, generate-design)",
+      "source": "google-labs-code/stitch-skills",
+      "commit": "347cd50212b2a293fadb84f106f5f5b79fabf4d8",
+      "license": "Apache-2.0",
+      "install": "npx skills add google-labs-code/stitch-skills --skill design-md",
+      "reason": "Most skills require a Google Stitch account and the Stitch MCP server. Useful if you design in Stitch; DESIGN.md format: https://github.com/google-labs-code/design.md"
+    },
+    {
+      "name": "brandkit / image-to-code (imagegen-skills)",
+      "source": "Leonxlnx/imagegen-skills",
+      "commit": "beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e",
+      "license": "MIT",
+      "install": "npx skills add Leonxlnx/imagegen-skills --skill brandkit",
+      "reason": "image-to-code is written for Codex's built-in image generation; brandkit overlaps higgsfield-brandkit. Install when that agent is the one doing the work."
+    }
+  ],
+  "factory": [
+    "website-discovery",
+    "website-strategy",
+    "creative-direction",
+    "website-copywriting",
+    "ui-ux-design",
+    "frontend-development",
+    "animation-design",
+    "seo-optimization",
+    "accessibility-audit",
+    "visual-qa",
+    "production-readiness",
+    "client-intake",
+    "design-exploration",
+    "asset-production"
+  ]
+}

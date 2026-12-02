@@ -1,0 +1,63 @@
+{
+  "name": "website-factory",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node scripts/start-standalone.mjs",
+    "start:prod": "node scripts/start-standalone.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "playwright test",
+    "test:e2e": "playwright test tests/e2e",
+    "test:a11y": "playwright test tests/accessibility",
+    "test:visual": "playwright test tests/visual --project=desktop-chromium",
+    "test:visual:compare": "cross-env VISUAL_COMPARE=1 playwright test tests/visual --project=desktop-chromium",
+    "test:cross-browser": "cross-env PW_ALL_BROWSERS=1 playwright test tests/e2e",
+    "test:install": "playwright install chromium",
+    "design:check": "node scripts/design-gate.mjs",
+    "validate": "bash scripts/validate-project.sh",
+    "doctor": "bash scripts/doctor.sh"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@hookform/resolvers": "^7.0.10",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.86.0",
+    "motion": "^14.14.0",
+    "next": "16.5.0",
+    "radix-ui": "^1.8.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.92.0",
+    "server-only": "^0.0.1",
+    "tw-animate-css": "^1.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "cross-env": "^10.1.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "shadcn": "^4.23.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  },
+  "description": "Website Factory — reusable AI-assisted website production system (Next.js starter + agents, skills, workflows).",
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

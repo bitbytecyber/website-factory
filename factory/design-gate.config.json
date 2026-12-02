@@ -1,0 +1,68 @@
+{
+  "$comment": "Website Factory design gate (scripts/design-gate.mjs). See docs/ANTI-SLOP.md. To keep a banned font/pattern or a detector finding on purpose, add a waiver with a written reason; waivers are listed in every gate run and in QA_REPORT.md.",
+  "detector": {
+    "package": "impeccable@4.13.0",
+    "viewports": ["1280x800", "390x844"],
+    "timeoutSeconds": 240
+  },
+  "bannedFonts": [
+    { "family": "Inter", "why": "Default of most AI-generated UIs" },
+    { "family": "Roboto", "why": "Platform default; reads as unstyled" },
+    { "family": "Open Sans", "why": "Generic default" },
+    { "family": "Lato", "why": "Generic default" },
+    { "family": "Montserrat", "why": "Overused display default" },
+    { "family": "Poppins", "why": "Overused AI-landing display face" },
+    { "family": "DM Sans", "why": "Overused AI-landing text face" },
+    { "family": "Plus Jakarta Sans", "why": "Overused AI-landing face" },
+    { "family": "Space Grotesk", "why": "Overused 'techy' AI-landing face" },
+    { "family": "Geist", "why": "Framework default face" },
+    { "family": "Geist Mono", "why": "Framework default mono" },
+    { "family": "Instrument Serif", "why": "The italic-serif AI-startup hero face (factory demo)" },
+    { "family": "Instrument Sans", "why": "Flagged by impeccable as overused (factory demo)" },
+    { "family": "Fraunces", "why": "The italic-serif AI-startup hero face" },
+    { "family": "Playfair Display", "why": "Overused editorial default" },
+    {
+      "family": "JetBrains Mono",
+      "why": "Decorative mono kickers are an AI-landing tell (factory demo); fine for real code samples with a waiver"
+    }
+  ],
+  "bannedPatterns": [
+    {
+      "id": "purple-gradient",
+      "why": "Purple/violet/indigo gradient: the default AI hero",
+      "regex": "\\b(from|via|to)-(purple|violet|indigo|fuchsia)-\\d{2,3}\\b|linear-gradient\\([^)]*(purple|violet|indigo|#7c3aed|#8b5cf6|#6366f1)",
+      "flags": "i"
+    },
+    {
+      "id": "gradient-text",
+      "why": "Gradient-filled headline text",
+      "regex": "bg-clip-text[^\"'`]*text-transparent|text-transparent[^\"'`]*bg-clip-text|-webkit-background-clip:\\s*text",
+      "flags": ""
+    },
+    {
+      "id": "heavy-glass",
+      "why": "Heavy glassmorphism by default",
+      "regex": "backdrop-blur-(xl|2xl|3xl)\\b|backdrop-filter:\\s*blur\\((1[6-9]|[2-9]\\d)px",
+      "flags": ""
+    },
+    {
+      "id": "glow-shadow",
+      "why": "Neon glow shadows",
+      "regex": "shadow-\\[0_0_\\d{2,}px|box-shadow:\\s*0\\s+0\\s+\\d{2,}px",
+      "flags": ""
+    },
+    {
+      "id": "emoji-in-content",
+      "why": "Emoji used as icons or decoration in copy",
+      "regex": "[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}]",
+      "flags": "u",
+      "paths": ["src/content/", "src/config/site.ts"]
+    }
+  ],
+  "approvals": {
+    "file": "project-docs/PROGRESS.md",
+    "requiredForBuild": ["A", "B", "C"],
+    "requiredForRelease": ["A", "B", "C", "D"]
+  },
+  "waivers": []
+}
