@@ -6,7 +6,7 @@ It contains:
 
 - **A working starter website** (Next.js 16, React 19, TypeScript strict, Tailwind CSS 4, shadcn/ui, GSAP, Motion) for a fictional AI engineering agency, *Orrery Systems*. It exists to prove the system end-to-end and to be replaced.
 - **An agent system**: an orchestrator and seven specialist roles (`agents/`), Claude Code subagents and slash commands (`.claude/`), 11 factory skills (`.agents/skills/`), an 8-stage workflow (`workflows/`) and deliverable templates (`templates/`).
-- **Pinned third-party skills** (Impeccable, Taste, Vercel React best practices, Web Design Guidelines, shadcn, agent-browser, GSAP, Anthropic frontend-design) installed reproducibly from `skills-lock.json`.
+- **Pinned third-party skills** (Impeccable, Taste, Vercel React best practices, Web Design Guidelines, shadcn, agent-browser, GSAP, Anthropic frontend-design, SEO/accessibility skills from addyosmani/web-quality-skills and marketingskills) installed reproducibly from `skills-lock.json`.
 - **Quality gates**: ESLint, typecheck, Playwright end-to-end, axe-core WCAG 2.2 AA, screenshot capture at 1440/1024/768/390, and a hygiene validator.
 - **Deployment**: multi-stage Dockerfile, Docker Compose, Nginx per-domain templates with Certbot, rollback runbook; Vercel as an alternative.
 

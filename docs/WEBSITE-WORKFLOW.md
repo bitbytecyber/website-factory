@@ -22,7 +22,7 @@ Why this shape: the factory's own demo site was built without any of these steps
 | 4b | Assets | Send missing files; OK generation batches | Collects, generates within rules, logs licences | (generated hero/product images) |
 | 5 | Build | – | Rebuilds components to the comp (no reskinning) | |
 | 6 | Visual QA + design review | Review every page | Screenshots at 4 widths, detector, critique, finish review | **D** full site |
-| 7 | SEO & accessibility | – | Metadata, schema, WCAG 2.2 AA | |
+| 7 | SEO & accessibility | – | Metadata, schema, AI-answer readiness, WCAG 2.2 AA, Core Web Vitals | |
 | 8 | Release | Approve the target; deploy/DNS only on your word | `validate --release`, Docker build, QA report | **E** release |
 
 Agents may run stages in parallel (2 + asset collection after A; 3 + 4 after 2). Everything is written to `project-docs/` so any agent can resume later.
@@ -120,6 +120,8 @@ In the factory repository itself the demo brand is active, so design findings sh
 | Taste style profiles (`minimalist-ui`, `industrial-brutalist-ui`, `high-end-visual-design`) | installed, opt-in | a starting vocabulary for one of the three directions | Never all three directions from one family |
 | `imagegen-frontend-web` | installed | per-section comp prompts | Needs an image tool (Higgsfield, Codex image gen, Figma) |
 | Higgsfield (`higgsfield-generate`, `-product-photoshoot`, `-brandkit`) | installed | generated imagery, product shots from real photos, brand exploration | Higgsfield CLI + paid account, or the Higgsfield connector in Claude. You install and log in. See `docs/ASSETS-AND-IMAGERY.md` |
+| SEO (`seo`, `seo-audit`, `schema`, `ai-seo`) | installed | stage 7: technical and on-page SEO, full audits, JSON-LD, being cited by AI answers | Advisory. No invented statistics, reviews or proof to boost rankings. Hosted SEO tools named in `seo-audit` only with your OK |
+| Accessibility / performance (`accessibility`, `core-web-vitals`) | installed | stage 7: WCAG 2.2 fixes beyond what axe tests; LCP/INP/CLS | – |
 | Figma (connector / `figma:*` skills) | if you use Figma | comps, design-to-code, design systems | Authorise the Figma connector yourself |
 | Stitch skills + DESIGN.md (`google-labs-code/stitch-skills`) | not installed | if you design in Google Stitch | Needs a Stitch account and MCP; install command in `factory/skills.manifest.json` |
 | awesome-design-md (github.com/VoltAgent/awesome-design-md) | reference only | DESIGN.md write-ups of well-known sites, as vocabulary | Never adopt a real brand's system: that's copying |

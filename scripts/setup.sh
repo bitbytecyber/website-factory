@@ -84,7 +84,11 @@ else
   else
     info "Restoring pinned skills from skills-lock.json"
     npx --yes "$SKILLS_CLI" install --frozen-lockfile "${AGENT_FLAGS[@]}" -y \
-      || { warn "skills install failed — retry, or run with --update-skills"; UNAVAILABLE+=("third-party skills"); }
+      || warn "skills install reported failures — trying the pinned-commit fallback"
+    # The skills CLI can't clone some repos at a pinned commit (git clone --branch <sha>);
+    # fetch those commits directly. No-op when everything was restored.
+    node scripts/lib/restore-skills-fallback.mjs \
+      || { warn "some skills are still missing — retry, or run with --update-skills"; UNAVAILABLE+=("third-party skills"); }
   fi
 
   if [[ $WITH_UIPRO -eq 1 ]]; then

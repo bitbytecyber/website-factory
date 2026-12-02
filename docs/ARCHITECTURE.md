@@ -60,7 +60,7 @@
 | Kind | Location | Versioning |
 | --- | --- | --- |
 | Factory skills (14) | `.agents/skills/<name>/SKILL.md` | Committed |
-| Third-party skills (19) | `.agents/skills/<name>/` | Gitignored; restored by `npx skills install --frozen-lockfile` from `skills-lock.json` (commit + content hash) |
+| Third-party skills (25) | `.agents/skills/<name>/` | Gitignored; restored by `npx skills install --frozen-lockfile` from `skills-lock.json` (commit + content hash) |
 | Claude Code view | `.claude/skills/<name>` | Links (junctions on Windows) created by the skills CLI and `scripts/lib/link-skills.mjs` |
 
 `.agents/skills/` is the canonical, agent-neutral location (Codex reads it natively). `factory/skills.manifest.json` records tier, source, commit, license and purpose for every skill; `npm run doctor` compares it with the lockfile and the disk.

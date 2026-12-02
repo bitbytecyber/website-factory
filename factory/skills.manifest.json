@@ -6,10 +6,7 @@
     "license": "MIT",
     "repository": "https://github.com/vercel-labs/skills",
     "lockfile": "skills-lock.json",
-    "agents": [
-      "claude-code",
-      "codex"
-    ]
+    "agents": ["claude-code", "codex"]
   },
   "thirdParty": [
     {
@@ -193,6 +190,66 @@
       "license": "MIT",
       "purpose": "Generates one design-comp image per page section before code exists, so directions can be compared visually.",
       "notes": "Needs an image-generation tool in the agent (Codex built-in image generation, Higgsfield, or the Figma/Claude design tools). Comps are references for approval, never shipped as page images."
+    },
+    {
+      "name": "seo",
+      "tier": "essential",
+      "source": "addyosmani/web-quality-skills",
+      "repository": "https://github.com/addyosmani/web-quality-skills",
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "license": "MIT",
+      "purpose": "Technical and on-page SEO checklist from Lighthouse SEO audits and Google Search guidance: crawl/index, metadata, sitemaps, structured data, mobile.",
+      "notes": "Stage 7. Complements the factory skill seo-optimization (which maps the checks onto this starter)."
+    },
+    {
+      "name": "accessibility",
+      "tier": "essential",
+      "source": "addyosmani/web-quality-skills",
+      "repository": "https://github.com/addyosmani/web-quality-skills",
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "license": "MIT",
+      "purpose": "WCAG 2.2 audit and fix guide (perceivable/operable/understandable/robust) with code patterns and Lighthouse a11y checks.",
+      "notes": "Stage 7. Used alongside accessibility-audit and npm run test:a11y; its `npx lighthouse` suggestion is optional and fetches lighthouse on demand."
+    },
+    {
+      "name": "core-web-vitals",
+      "tier": "optional",
+      "source": "addyosmani/web-quality-skills",
+      "repository": "https://github.com/addyosmani/web-quality-skills",
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "license": "MIT",
+      "purpose": "Diagnose and fix LCP, INP and CLS from field and lab evidence.",
+      "notes": "Stage 7/8 performance pass."
+    },
+    {
+      "name": "seo-audit",
+      "tier": "optional",
+      "source": "coreyhaines31/marketingskills",
+      "repository": "https://github.com/coreyhaines31/marketingskills",
+      "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+      "license": "MIT",
+      "purpose": "Full SEO audit and diagnosis: indexing, canonicals, hreflang, redirects, titles, local SEO, Core Web Vitals; references for local and international SEO.",
+      "notes": "Most-installed SEO skill on skills.sh (marketingskills). Its tools table lists third-party services (some hosted, one by the maintainer): use only with the human's OK. Factory truth rules win: only real, sourced statistics; Review/AggregateRating markup only for real reviews visible on the page."
+    },
+    {
+      "name": "schema",
+      "tier": "optional",
+      "source": "coreyhaines31/marketingskills",
+      "repository": "https://github.com/coreyhaines31/marketingskills",
+      "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+      "license": "MIT",
+      "purpose": "Choose, write and validate JSON-LD structured data; rich-result eligibility.",
+      "notes": "Only mark up content visible on the page. Factory truth rules win: only real, sourced statistics; Review/AggregateRating markup only for real reviews visible on the page."
+    },
+    {
+      "name": "ai-seo",
+      "tier": "optional",
+      "source": "coreyhaines31/marketingskills",
+      "repository": "https://github.com/coreyhaines31/marketingskills",
+      "commit": "68882ca594fc09dccb6385118df4b06ded66a26e",
+      "license": "MIT",
+      "purpose": "Answer-engine / generative-engine optimisation: being cited by AI search (AI Overviews, ChatGPT, Perplexity), extractable content, llms.txt.",
+      "notes": "Its GEO tactics (add statistics, quotes, proof) must use real, sourced material only; llms.txt is optional/experimental. Factory truth rules win: only real, sourced statistics; Review/AggregateRating markup only for real reviews visible on the page."
     }
   ],
   "notInstalledByDefault": [

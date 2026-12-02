@@ -7,6 +7,8 @@ description: Website Factory stage 7 (accessibility half). Audits and fixes the 
 
 Target: **WCAG 2.2 AA**. Automated checks catch roughly a third of issues — the manual pass is mandatory.
 
+Run the third-party **`accessibility`** skill (addyosmani/web-quality-skills, WCAG 2.2) with this one: it has the fix patterns and covers the 2.2 criteria axe can't test (2.4.11 focus not obscured, 2.5.7 dragging, 2.5.8 target size, 3.2.6 consistent help, 3.3.7 redundant entry, 3.3.8 accessible authentication). `web-design-guidelines` adds a UI-level review.
+
 ## Automated
 ```bash
 npm run test:a11y        # axe-core on every route, desktop + mobile, plus form error state

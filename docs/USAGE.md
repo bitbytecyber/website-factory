@@ -41,7 +41,7 @@ What the generator does: copies only files git would track (so `node_modules`, `
 | Skills | In the new project |
 | --- | --- |
 | **Factory skills** (14: `client-intake`, `design-exploration`, `asset-production`, `website-discovery`, …) | **Copied**: they are committed files |
-| **Third-party skills** (19: Impeccable, Taste, Higgsfield, GSAP, shadcn, …) | **Not copied** (gitignored by design), then **reinstalled by setup** from `skills-lock.json` at the exact pinned commits, and linked into `.claude/skills/`. Needs internet access |
+| **Third-party skills** (25: Impeccable, Taste, Higgsfield, GSAP, shadcn, SEO and accessibility, …) | **Not copied** (gitignored by design), then **reinstalled by setup** from `skills-lock.json` at the exact pinned commits, and linked into `.claude/skills/`. Needs internet access |
 
 Then verify, in the new project:
 

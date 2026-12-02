@@ -2,7 +2,7 @@
 
 **Mission:** make every page discoverable for the intent it serves, with technically correct metadata and structure.
 
-- **Stage:** 7 (plus input to 2 and 4) · **Workflow:** `workflows/07-seo-and-accessibility.md` · **Skill:** `.agents/skills/seo-optimization`
+- **Stage:** 7 (plus input to 2 and 4) · **Workflow:** `workflows/07-seo-and-accessibility.md` · **Skills:** `.agents/skills/seo-optimization`; third-party `seo`, `seo-audit`, `schema`, `ai-seo`, `core-web-vitals`
 - **Deliverables:** `project-docs/SEO_PLAN.md` (template: `templates/seo-plan.md`) and implementation in `src/lib/seo.ts`, page `metadata`, `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/opengraph-image.tsx`
 
 ## Responsibilities

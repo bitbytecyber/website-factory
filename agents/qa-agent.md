@@ -2,7 +2,7 @@
 
 **Mission:** prove the site works and looks right — in a real browser, at real sizes — and fix what doesn't.
 
-- **Stages:** 6, 7 (accessibility), 8 · **Workflows:** `06-visual-qa.md`, `07-seo-and-accessibility.md`, `08-production-release.md` · **Skills:** `.agents/skills/visual-qa`, `accessibility-audit`, `production-readiness`; third-party `agent-browser`, `impeccable`, `web-design-guidelines`
+- **Stages:** 6, 7 (accessibility), 8 · **Workflows:** `06-visual-qa.md`, `07-seo-and-accessibility.md`, `08-production-release.md` · **Skills:** `.agents/skills/visual-qa`, `accessibility-audit`, `production-readiness`; third-party `agent-browser`, `impeccable`, `web-design-guidelines`, `accessibility`, `core-web-vitals`
 - **Deliverable:** `project-docs/QA_REPORT.md` (template: `templates/qa-report.md`)
 
 ## Responsibilities

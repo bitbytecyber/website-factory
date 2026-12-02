@@ -7,6 +7,8 @@ description: Website Factory stage 7 (SEO half). Produces project-docs/SEO_PLAN.
 
 Owned by `agents/seo-agent.md`; procedure in `workflows/07-seo-and-accessibility.md`.
 
+**Third-party skills to run with this one** (pinned in `skills-lock.json`): `seo` (technical/on-page checklist), `seo-audit` (diagnosis, local and international SEO), `schema` (JSON-LD choice and validation), `ai-seo` (being cited by AI answers), `core-web-vitals`. This file maps their advice onto the starter. When they conflict with AGENTS.md (no invented statistics, reviews or proof; markup only for visible content), AGENTS.md wins.
+
 ## Implementation map (already wired in the starter)
 | Item | Where |
 | --- | --- |

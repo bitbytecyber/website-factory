@@ -8,7 +8,7 @@
  * - Never overwrites an existing entry that is not a link to our skill: it is
  *   reported and skipped, so personal/other skills are preserved.
  *
- * Usage: node scripts/lib/link-skills.mjs [--check]
+ * Usage: node scripts/lib/link-skills.mjs [--check] [--names a,b]   (default: the factory skills)
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -16,13 +16,15 @@ import path from "node:path";
 const root = process.cwd();
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "factory", "skills.manifest.json"), "utf8"));
 const check = process.argv.includes("--check");
+const namesFlag = process.argv.indexOf("--names");
+const names = namesFlag > -1 ? process.argv[namesFlag + 1].split(",").filter(Boolean) : manifest.factory;
 const targets = [path.join(root, ".claude", "skills")];
 
 let problems = 0;
 
 for (const targetDir of targets) {
   if (!check) fs.mkdirSync(targetDir, { recursive: true });
-  for (const name of manifest.factory) {
+  for (const name of names) {
     const source = path.join(root, ".agents", "skills", name);
     const dest = path.join(targetDir, name);
     const rel = path.relative(root, dest);

@@ -19,6 +19,8 @@ Verified on **2026-12-02** against primary sources: GitHub REST API (repository 
 | Higgsfield (`higgsfield-generate`, `higgsfield-product-photoshoot`, `higgsfield-brandkit`) | [higgsfield-ai/skills](https://github.com/higgsfield-ai/skills) | `2700040` | MIT | Yes | Optional (needs CLI + paid account) | ✅ (added 2026-12-03) |
 | Taste style profiles (`minimalist-ui`, `industrial-brutalist-ui`, `high-end-visual-design`) | [Leonxlnx/taste-skill-classics](https://github.com/Leonxlnx/taste-skill-classics) | `5e08c93` | MIT | Yes | Optional, opt-in by name | ✅ (added 2026-12-03) |
 | `imagegen-frontend-web` | [Leonxlnx/imagegen-skills](https://github.com/Leonxlnx/imagegen-skills) | `beb16b0` | MIT | Yes | Optional (needs an image tool) | ✅ (added 2026-12-03) |
+| `seo`, `accessibility`, `core-web-vitals` | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | `afa8da9` | MIT | Yes (commit 2026-08-24) | `seo` + `accessibility` essential, CWV optional | ✅ (added 2026-12-03) |
+| `seo-audit`, `schema`, `ai-seo` | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | `68882ca` | MIT | Yes (very active, 64k stars) | Optional | ✅ (added 2026-12-03) |
 | `higgsfield-websites` | higgsfield-ai/skills | `2700040` | MIT | Yes | – | ❌ conflicts with the Next.js runtime |
 | Stitch skills (`design-md` …) | [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) | `347cd50` | Apache-2.0 | Yes | – | ❌ needs Stitch account + MCP |
 
@@ -94,6 +96,14 @@ Added after a review found the demo site generic (`docs/ANTI-SLOP.md`). The diag
 - **Impeccable detector** (`npx impeccable@4.13.0 detect --json <url>`): needs a rendered page. Scanning `src/` falls back to regexes and missed most findings on the demo. Exit code 2 means findings. Used by `scripts/design-gate.mjs`.
 - **Taste consistency checker** (`scripts/consistency.mjs <url> --json`): about 2.5 min per route at two widths; 81 FAIL / 39 WARN on the demo home page. Advisory (`design:check --taste`), because it fails choices the factory allows (e.g. every scroll-reveal).
 - **References, not installed:** github.com/VoltAgent/awesome-design-md (DESIGN.md write-ups of known sites; vocabulary only, never adopt a real brand), Bright Data `design-mirror` (token extraction from a site; analysis only), component galleries (Aceternity UI, Magic UI, 21st.dev: their signature effects read as AI-made; avoid by default).
+
+## SEO and accessibility skills (2026-12-03)
+
+Chosen by install count and ratings on skills.sh / seoskills.sh, then checked at the source (license, last commit, SKILL.md contents, no hooks or scripts in the installed folders).
+
+- **addyosmani/web-quality-skills** (MIT, ~3k stars): `seo` (Lighthouse SEO audits + Google Search guidance; explicitly avoids invented ranking factors), `accessibility` (WCAG 2.2 with fix patterns), `core-web-vitals`. Plain checklists with no tooling dependencies. `web-quality-audit` and `performance` from the same repo were skipped: they overlap with the above and with the factory's own gates.
+- **coreyhaines31/marketingskills** (MIT, ~64k stars): `seo-audit` is the most-installed SEO skill on skills.sh. Also `schema` (JSON-LD) and `ai-seo` (AEO/GEO: being cited by AI answers). The rest of that repo (ads, email, CRO…) is out of scope. Cautions: `ai-seo` recommends adding statistics, quotes and review markup for visibility, and the factory's truth rule overrides that (real and sourced only); `seo-audit` lists hosted third-party services, one built by the maintainer, so use them only with the human's OK.
+- **Considered, not installed:** Illyism/seo-skills (30+ narrow skills, overlaps), wshobson `accessibility-compliance` and addyosmani/agent-skills `accessibility-engineering` (overlap with `accessibility`), Neha/check-fix-accessibility (smaller, less maintained).
 
 ## Runtime stack versions (npm, 2026-12-02)
 
