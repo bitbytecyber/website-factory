@@ -44,7 +44,11 @@ None of this is required. Every question has a default. But each item you supply
 ```bash
 bash scripts/new-project.sh acme-studio --title "Acme Studio"   # copies the factory into ../acme-studio
 cd ../acme-studio
+npm run doctor                                                   # all skills present?
+gh repo create acme-studio --private --source . --push            # the site gets its own repo
 ```
+
+On Windows PowerShell, run the first line as `& "C:\Program Files\Git\bin\bash.exe" scripts/new-project.sh …` (plain `bash` is usually WSL and silently does nothing). Why a generated repo rather than a fork or clone, and how skills get into the new project: `docs/USAGE.md` §1.
 
 Then, in the agent:
 

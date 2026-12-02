@@ -23,12 +23,16 @@ npm run validate             # full quality gate
 
 ## Build a new website
 
-**Option A — generate a clean project (recommended):**
+**Option A — generate a clean project (recommended):** one repo for the factory, one new repo per site.
 
 ```bash
 bash scripts/new-project.sh acme-website --title "Acme" [--dest ~/sites] [--no-install] [--no-git]
 cd ../acme-website
+npm run doctor                                   # all skills ✔ (third-party ones are reinstalled by setup)
+gh repo create acme-website --private --source . --push
 ```
+
+> **Windows/PowerShell:** plain `bash` is often WSL and silently does nothing. Use `& "C:\Program Files\Git\bin\bash.exe" scripts/new-project.sh …` or a Git Bash window. Generator vs clone vs fork, and what happens to skills: [docs/USAGE.md §1](docs/USAGE.md#1-start-a-project).
 
 The new project contains the starter, agents, skills manifest, workflows, tests and deploy files, but no git history, `node_modules`, build output, env files or factory-only tooling. It builds and deploys without the factory.
 

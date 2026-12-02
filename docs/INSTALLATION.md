@@ -12,6 +12,17 @@
 | Python 3 | optional | only the opt-in UI/UX Pro Max skill |
 | Network access | at install & build time | npm, GitHub (skills), Google Fonts (via `next/font`, build time only) |
 
+### Windows: which `bash`?
+
+In PowerShell, `bash` usually resolves to WSL's `C:\Windows\System32\bash.exe`, not Git Bash. If WSL has no usable Linux distribution (Docker Desktop's internal distributions don't count), `bash scripts/…` exits **without any message and does nothing**. Check with `Get-Command bash -All`, and call Git Bash explicitly:
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" scripts/setup.sh
+& "C:\Program Files\Git\bin\bash.exe" scripts/new-project.sh my-site --title "My Site"
+```
+
+Or run the commands from a Git Bash window. `npm run …` scripts are unaffected: npm uses Git Bash for script commands.
+
 ## One-command setup
 
 ```bash

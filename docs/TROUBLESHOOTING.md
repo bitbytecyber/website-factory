@@ -13,6 +13,8 @@ Start with `npm run doctor` — it checks most of the below.
 | A non-factory folder already exists in `.claude/skills/` | The linker never overwrites unmanaged entries — rename or remove it yourself. |
 | Taste skill runs a hook when the agent stops | Its SKILL.md declares a skill-scoped Stop hook (`scripts/gate.mjs`). Expected while that skill is active. |
 | Impeccable asks to download an engine / sends telemetry | Upstream behaviour. Opt out: `npx impeccable telemetry off` or `DO_NOT_TRACK=1`. |
+| `bash scripts/…` in PowerShell does nothing: no output, no folder created | PowerShell's `bash` is WSL (`C:\Windows\System32\bash.exe`) with no usable distribution. Use `& "C:\Program Files\Git\bin\bash.exe" scripts/…` or a Git Bash window (INSTALLATION.md § Windows). |
+| New project: skills missing after `new-project.sh` | Setup was skipped (`--no-install`) or failed offline. Run `bash scripts/setup.sh` in the project, then `npm run doctor`. |
 | `bash: scripts/setup.sh: /usr/bin/env: bad interpreter` or `$'\r': command not found` | CRLF line endings. `.gitattributes` forces LF; fix an existing checkout with `git add --renormalize . && git checkout -- .` |
 
 ## Build and type checks

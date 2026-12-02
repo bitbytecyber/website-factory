@@ -2,7 +2,21 @@
 
 ## 1. Start a project
 
-**Generate a clean project** (recommended for client work):
+### The model: one factory repo, one repo per site
+
+- **The factory** (this repository) is your toolbox. Keep it in its own repository (e.g. a private GitHub repo) and improve it there: agents, skills, workflows, gates, the starter.
+- **Every site** is generated from it into a new folder with **its own fresh git history and its own repository**. Client work never lives inside the factory repo.
+
+| Option | Use it when | Trade-off |
+| --- | --- | --- |
+| **Generator** (`scripts/new-project.sh`), recommended | Client sites, anything with its own repo | Clean history, no factory baggage. Factory improvements made later don't reach existing sites automatically: copy the files you need (e.g. `scripts/design-gate.mjs`) by hand. New sites always get the latest factory. |
+| **Clone + `factory` remote** | You want to pull factory updates into a site with `git pull factory main` | The site carries the factory's history, and merges conflict once the site diverges (they always do in `src/`). |
+| GitHub **fork** | Not recommended | Forks are for contributing back. They stay linked to the original, and private forks have visibility limits. |
+| Copying the folder by hand | Not recommended | Drags along `node_modules`, `.next`, `.env.local`, QA output and the factory's `.git`. The generator does this copy properly. |
+
+### Generate a site
+
+From the factory folder:
 
 ```bash
 bash scripts/new-project.sh harbour-dental --title "Harbour Dental"
@@ -10,15 +24,54 @@ bash scripts/new-project.sh harbour-dental --title "Harbour Dental"
 cd ../harbour-dental
 ```
 
-The generator copies only files git would track (so `node_modules`, `.next`, `.env*`, QA output and installed third-party skills never travel), removes factory-only files listed in `factory/generator-exclude.txt`, sets the package name/version, writes a project README, initialises git with one commit, and runs `scripts/setup.sh` (skip with `--no-install`). The project keeps `agents/`, `workflows/`, `templates/`, factory skills, the skills manifest and lockfile, tests and deploy files — but needs nothing from the factory to build or deploy.
+**Windows / PowerShell:** call Git Bash explicitly. In PowerShell, plain `bash` is usually WSL's `C:\Windows\System32\bash.exe`, and with no usable Linux distribution it exits **silently**: no error, no folder.
 
-**Work inside a full factory clone** when you also want to improve the factory:
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" scripts/new-project.sh harbour-dental --title "Harbour Dental"
+```
+
+(`npm run …` scripts are unaffected: npm finds Git Bash itself. Only commands you type as `bash …` need this.)
+
+The name must be lowercase and hyphenated (`harbour-dental`). The project is created next to the factory (`../harbour-dental`) unless you pass `--dest`.
+
+What the generator does: copies only files git would track (so `node_modules`, `.next`, `.env*`, QA output and installed third-party skills never travel), removes factory-only files listed in `factory/generator-exclude.txt`, sets the package name and version, writes a project README and empty `project-docs/` (`inputs/`, `comps/`), initialises git with one commit, and runs `scripts/setup.sh` (skip with `--no-install`). The project keeps `agents/`, `workflows/`, `templates/`, the factory skills, the skills manifest and lockfile, tests, the design gate and deploy files, and needs nothing from the factory to build or deploy.
+
+### What happens to the skills
+
+| Skills | In the new project |
+| --- | --- |
+| **Factory skills** (14: `client-intake`, `design-exploration`, `asset-production`, `website-discovery`, …) | **Copied**: they are committed files |
+| **Third-party skills** (19: Impeccable, Taste, Higgsfield, GSAP, shadcn, …) | **Not copied** (gitignored by design), then **reinstalled by setup** from `skills-lock.json` at the exact pinned commits, and linked into `.claude/skills/`. Needs internet access |
+
+Then verify, in the new project:
+
+```bash
+npm run doctor        # every skill should show ✔
+```
+
+If setup was skipped (`--no-install`) or failed partway (e.g. offline), run it there: `bash scripts/setup.sh` (on PowerShell: `& "C:\Program Files\Git\bin\bash.exe" scripts/setup.sh`).
+
+### Give the site its own repository
+
+```bash
+gh repo create harbour-dental --private --source . --push     # or create an empty repo on GitHub and: git remote add origin <url> && git push -u origin main
+```
+
+Then start the build (section 2), e.g. `/build-website …` in Claude Code.
+
+### Alternative: work inside a full factory clone
+
+When you also want to improve the factory from inside a site:
 
 ```bash
 git clone <factory-repo> harbour-dental && cd harbour-dental
 git remote rename origin factory          # pull factory improvements later with: git pull factory main
 bash scripts/setup.sh
 ```
+
+### On a new machine
+
+Clone the factory (or a site) and run `bash scripts/setup.sh` once: third-party skills aren't in git. Re-run it after `package-lock.json` or `skills-lock.json` changes, or when `npm run doctor` reports something missing.
 
 ## 2. Run the orchestrated build
 
